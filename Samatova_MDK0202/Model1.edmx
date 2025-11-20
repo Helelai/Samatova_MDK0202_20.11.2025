@@ -1,0 +1,905 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище MDK0202_SamatovaModel" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Application_status">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Наименование" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Delivery_type">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Наименование" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Making">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Заявка" Type="int" />
+          <Property Name="Дата_производства" Type="date" />
+        </EntityType>
+        <EntityType Name="Making_product">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Продукция" Type="int" />
+          <Property Name="Количество" Type="int" />
+          <Property Name="Производство" Type="int" />
+        </EntityType>
+        <EntityType Name="Material_type$">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Тип материала" Type="nvarchar" MaxLength="255" />
+          <Property Name="Процент брака материала " Type="float" />
+        </EntityType>
+        <EntityType Name="Measurement">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" Nullable="false" />
+          <Property Name="Наименование" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Partner_Application">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Партнер" Type="int" />
+          <Property Name="Стоимость" Type="float" />
+          <Property Name="Сотрудник" Type="int" />
+          <Property Name="Статус" Type="int" />
+          <Property Name="Тип доставки" Type="int" />
+          <Property Name="Дата оформления" Type="datetime" />
+          <Property Name="Срок изготовления" Type="int" />
+          <Property Name="Скидка" Type="int" />
+        </EntityType>
+        <EntityType Name="Partner_products_request$">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Заявка" Type="int" />
+          <Property Name="Продукция" Type="int" />
+          <Property Name="Количество продукции" Type="int" />
+        </EntityType>
+        <EntityType Name="Partner_type$">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Наименование" Type="nvarchar" MaxLength="255" />
+        </EntityType>
+        <EntityType Name="Partners$">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Тип партнера" Type="int" />
+          <Property Name="Наименование партнера" Type="nvarchar" MaxLength="100" />
+          <Property Name="Фамилия" Type="nvarchar" MaxLength="100" />
+          <Property Name="Имя" Type="nvarchar" MaxLength="100" />
+          <Property Name="Отчество" Type="nvarchar" MaxLength="100" />
+          <Property Name="Электронная почта партнера" Type="nvarchar" MaxLength="100" />
+          <Property Name="Телефон партнера" Type="nvarchar" MaxLength="10" />
+          <Property Name="Юридический адрес партнера" Type="nvarchar" MaxLength="100" />
+          <Property Name="ИНН" Type="nvarchar" MaxLength="12" />
+          <Property Name="Рейтинг" Type="int" />
+          <Property Name="Логин" Type="nvarchar" MaxLength="50" />
+          <Property Name="Пароль" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="Product_type$">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Тип продукции" Type="nvarchar" MaxLength="50" />
+          <Property Name="Коэффициент типа продукции" Type="int" />
+        </EntityType>
+        <EntityType Name="Products$">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Тип продукции" Type="int" />
+          <Property Name="Тип материала" Type="int" />
+          <Property Name="Наименование продукции" Type="nvarchar" MaxLength="100" />
+          <Property Name="Артикул" Type="int" />
+          <Property Name="Минимальная стоимость для партнера" Type="float" />
+          <Property Name="Количество на складе" Type="int" />
+          <Property Name="Единицы измерения" Type="int" />
+        </EntityType>
+        <EntityType Name="Worker">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Фамилия" Type="nvarchar" MaxLength="100" />
+          <Property Name="Имя" Type="nvarchar" MaxLength="100" />
+          <Property Name="Отчество" Type="nvarchar" MaxLength="100" />
+          <Property Name="Логин" Type="nvarchar" MaxLength="50" />
+          <Property Name="Пароль" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_Application_Application_status">
+          <End Role="Application_status" Type="Self.Application_status" Multiplicity="0..1" />
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Application_status">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_Application">
+              <PropertyRef Name="Статус" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Application_Delivery_type">
+          <End Role="Delivery_type" Type="Self.Delivery_type" Multiplicity="0..1" />
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Delivery_type">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_Application">
+              <PropertyRef Name="Тип доставки" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Application_Partners$">
+          <End Role="Partners$" Type="Self.Partners$" Multiplicity="0..1" />
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners$">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_Application">
+              <PropertyRef Name="Партнер" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Application_Worker">
+          <End Role="Worker" Type="Self.Worker" Multiplicity="0..1" />
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Worker">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_Application">
+              <PropertyRef Name="Сотрудник" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Making_Application">
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="0..1" />
+          <End Role="Making" Type="Self.Making" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partner_Application">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Making">
+              <PropertyRef Name="Заявка" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Making_product_Making1">
+          <End Role="Making" Type="Self.Making" Multiplicity="0..1" />
+          <End Role="Making_product" Type="Self.Making_product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Making">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Making_product">
+              <PropertyRef Name="Производство" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Making_product_Products$1">
+          <End Role="Products$" Type="Self.Products$" Multiplicity="0..1" />
+          <End Role="Making_product" Type="Self.Making_product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products$">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Making_product">
+              <PropertyRef Name="Продукция" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Partner_products_request$_Application">
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="0..1" />
+          <End Role="Partner_products_request$" Type="Self.Partner_products_request$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partner_Application">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_products_request$">
+              <PropertyRef Name="Заявка" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Partner_products_request$_Products$1">
+          <End Role="Products$" Type="Self.Products$" Multiplicity="0..1" />
+          <End Role="Partner_products_request$" Type="Self.Partner_products_request$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products$">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_products_request$">
+              <PropertyRef Name="Продукция" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Partners$_Partner_type$1">
+          <End Role="Partner_type$" Type="Self.Partner_type$" Multiplicity="0..1" />
+          <End Role="Partners$" Type="Self.Partners$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partner_type$">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partners$">
+              <PropertyRef Name="Тип партнера" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products$_Material_type$1">
+          <End Role="Material_type$" Type="Self.Material_type$" Multiplicity="0..1" />
+          <End Role="Products$" Type="Self.Products$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Material_type$">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Products$">
+              <PropertyRef Name="Тип материала" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products$_Measurement1">
+          <End Role="Measurement" Type="Self.Measurement" Multiplicity="0..1" />
+          <End Role="Products$" Type="Self.Products$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Measurement">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Products$">
+              <PropertyRef Name="Единицы измерения" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products$_Product_type$1">
+          <End Role="Product_type$" Type="Self.Product_type$" Multiplicity="0..1" />
+          <End Role="Products$" Type="Self.Products$" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product_type$">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Products$">
+              <PropertyRef Name="Тип продукции" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище MDK0202_SamatovaModelContainer">
+          <EntitySet Name="Application_status" EntityType="Self.Application_status" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Delivery_type" EntityType="Self.Delivery_type" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Making" EntityType="Self.Making" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Making_product" EntityType="Self.Making_product" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Material_type$" EntityType="Self.Material_type$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Measurement" EntityType="Self.Measurement" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Partner_Application" EntityType="Self.Partner_Application" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Partner_products_request$" EntityType="Self.Partner_products_request$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Partner_type$" EntityType="Self.Partner_type$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Partners$" EntityType="Self.Partners$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Product_type$" EntityType="Self.Product_type$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Products$" EntityType="Self.Products$" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Worker" EntityType="Self.Worker" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_Application_Application_status" Association="Self.FK_Application_Application_status">
+            <End Role="Application_status" EntitySet="Application_status" />
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Application_Delivery_type" Association="Self.FK_Application_Delivery_type">
+            <End Role="Delivery_type" EntitySet="Delivery_type" />
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Application_Partners$" Association="Self.FK_Application_Partners$">
+            <End Role="Partners$" EntitySet="Partners$" />
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Application_Worker" Association="Self.FK_Application_Worker">
+            <End Role="Worker" EntitySet="Worker" />
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Making_Application" Association="Self.FK_Making_Application">
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+            <End Role="Making" EntitySet="Making" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Making_product_Making1" Association="Self.FK_Making_product_Making1">
+            <End Role="Making" EntitySet="Making" />
+            <End Role="Making_product" EntitySet="Making_product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Making_product_Products$1" Association="Self.FK_Making_product_Products$1">
+            <End Role="Products$" EntitySet="Products$" />
+            <End Role="Making_product" EntitySet="Making_product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Partner_products_request$_Application" Association="Self.FK_Partner_products_request$_Application">
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+            <End Role="Partner_products_request$" EntitySet="Partner_products_request$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Partner_products_request$_Products$1" Association="Self.FK_Partner_products_request$_Products$1">
+            <End Role="Products$" EntitySet="Products$" />
+            <End Role="Partner_products_request$" EntitySet="Partner_products_request$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Partners$_Partner_type$1" Association="Self.FK_Partners$_Partner_type$1">
+            <End Role="Partner_type$" EntitySet="Partner_type$" />
+            <End Role="Partners$" EntitySet="Partners$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products$_Material_type$1" Association="Self.FK_Products$_Material_type$1">
+            <End Role="Material_type$" EntitySet="Material_type$" />
+            <End Role="Products$" EntitySet="Products$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products$_Measurement1" Association="Self.FK_Products$_Measurement1">
+            <End Role="Measurement" EntitySet="Measurement" />
+            <End Role="Products$" EntitySet="Products$" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products$_Product_type$1" Association="Self.FK_Products$_Product_type$1">
+            <End Role="Product_type$" EntitySet="Product_type$" />
+            <End Role="Products$" EntitySet="Products$" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="MDK0202_SamatovaModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Application_status">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Наименование" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Partner_Application" Relationship="Self.FK_Application_Application_status" FromRole="Application_status" ToRole="Partner_Application" />
+        </EntityType>
+        <EntityType Name="Delivery_type">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Наименование" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Partner_Application" Relationship="Self.FK_Application_Delivery_type" FromRole="Delivery_type" ToRole="Partner_Application" />
+        </EntityType>
+        <EntityType Name="Making">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Заявка" Type="Int32" />
+          <Property Name="Дата_производства" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Partner_Application" Relationship="Self.FK_Making_Application" FromRole="Making" ToRole="Partner_Application" />
+          <NavigationProperty Name="Making_product" Relationship="Self.FK_Making_product_Making1" FromRole="Making" ToRole="Making_product" />
+        </EntityType>
+        <EntityType Name="Making_product">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Продукция" Type="Int32" />
+          <Property Name="Количество" Type="Int32" />
+          <Property Name="Производство" Type="Int32" />
+          <NavigationProperty Name="Making" Relationship="Self.FK_Making_product_Making1" FromRole="Making_product" ToRole="Making" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Making_product_Products_1" FromRole="Making_product" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Material_type_">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Тип_материала" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Процент_брака_материала_" Type="Double" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Products__Material_type_1" FromRole="Material_type_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Measurement">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" />
+          <Property Name="Наименование" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Products__Measurement1" FromRole="Measurement" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Partner_Application">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Партнер" Type="Int32" />
+          <Property Name="Стоимость" Type="Double" />
+          <Property Name="Сотрудник" Type="Int32" />
+          <Property Name="Статус" Type="Int32" />
+          <Property Name="Тип_доставки" Type="Int32" />
+          <Property Name="Дата_оформления" Type="DateTime" Precision="3" />
+          <Property Name="Срок_изготовления" Type="Int32" />
+          <Property Name="Скидка" Type="Int32" />
+          <NavigationProperty Name="Application_status" Relationship="Self.FK_Application_Application_status" FromRole="Partner_Application" ToRole="Application_status" />
+          <NavigationProperty Name="Delivery_type" Relationship="Self.FK_Application_Delivery_type" FromRole="Partner_Application" ToRole="Delivery_type" />
+          <NavigationProperty Name="Making" Relationship="Self.FK_Making_Application" FromRole="Partner_Application" ToRole="Making" />
+          <NavigationProperty Name="Partners_" Relationship="Self.FK_Application_Partners_" FromRole="Partner_Application" ToRole="Partners_" />
+          <NavigationProperty Name="Worker" Relationship="Self.FK_Application_Worker" FromRole="Partner_Application" ToRole="Worker" />
+          <NavigationProperty Name="Partner_products_request_" Relationship="Self.FK_Partner_products_request__Application" FromRole="Partner_Application" ToRole="Partner_products_request_" />
+        </EntityType>
+        <EntityType Name="Partner_products_request_">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Заявка" Type="Int32" />
+          <Property Name="Продукция" Type="Int32" />
+          <Property Name="Количество_продукции" Type="Int32" />
+          <NavigationProperty Name="Partner_Application" Relationship="Self.FK_Partner_products_request__Application" FromRole="Partner_products_request_" ToRole="Partner_Application" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Partner_products_request__Products_1" FromRole="Partner_products_request_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Partner_type_">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Наименование" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Partners_" Relationship="Self.FK_Partners__Partner_type_1" FromRole="Partner_type_" ToRole="Partners_" />
+        </EntityType>
+        <EntityType Name="Partners_">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Тип_партнера" Type="Int32" />
+          <Property Name="Наименование_партнера" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Фамилия" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Имя" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Отчество" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Электронная_почта_партнера" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Телефон_партнера" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Юридический_адрес_партнера" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ИНН" Type="String" MaxLength="12" FixedLength="false" Unicode="true" />
+          <Property Name="Рейтинг" Type="Int32" />
+          <Property Name="Логин" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Пароль" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Partner_Application" Relationship="Self.FK_Application_Partners_" FromRole="Partners_" ToRole="Partner_Application" />
+          <NavigationProperty Name="Partner_type_" Relationship="Self.FK_Partners__Partner_type_1" FromRole="Partners_" ToRole="Partner_type_" />
+        </EntityType>
+        <EntityType Name="Product_type_">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Тип_продукции" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Коэффициент_типа_продукции" Type="Int32" />
+          <NavigationProperty Name="Products_" Relationship="Self.FK_Products__Product_type_1" FromRole="Product_type_" ToRole="Products_" />
+        </EntityType>
+        <EntityType Name="Products_">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Тип_продукции" Type="Int32" />
+          <Property Name="Тип_материала" Type="Int32" />
+          <Property Name="Наименование_продукции" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Артикул" Type="Int32" />
+          <Property Name="Минимальная_стоимость_для_партнера" Type="Double" />
+          <Property Name="Количество_на_складе" Type="Int32" />
+          <Property Name="Единицы_измерения" Type="Int32" />
+          <NavigationProperty Name="Making_product" Relationship="Self.FK_Making_product_Products_1" FromRole="Products_" ToRole="Making_product" />
+          <NavigationProperty Name="Material_type_" Relationship="Self.FK_Products__Material_type_1" FromRole="Products_" ToRole="Material_type_" />
+          <NavigationProperty Name="Measurement" Relationship="Self.FK_Products__Measurement1" FromRole="Products_" ToRole="Measurement" />
+          <NavigationProperty Name="Partner_products_request_" Relationship="Self.FK_Partner_products_request__Products_1" FromRole="Products_" ToRole="Partner_products_request_" />
+          <NavigationProperty Name="Product_type_" Relationship="Self.FK_Products__Product_type_1" FromRole="Products_" ToRole="Product_type_" />
+        </EntityType>
+        <EntityType Name="Worker">
+          <Key>
+            <PropertyRef Name="Код" />
+          </Key>
+          <Property Name="Код" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Фамилия" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Имя" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Отчество" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Логин" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Пароль" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Partner_Application" Relationship="Self.FK_Application_Worker" FromRole="Worker" ToRole="Partner_Application" />
+        </EntityType>
+        <Association Name="FK_Application_Application_status">
+          <End Role="Application_status" Type="Self.Application_status" Multiplicity="0..1" />
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Application_status">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_Application">
+              <PropertyRef Name="Статус" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Application_Delivery_type">
+          <End Role="Delivery_type" Type="Self.Delivery_type" Multiplicity="0..1" />
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Delivery_type">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_Application">
+              <PropertyRef Name="Тип_доставки" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Making_Application">
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="0..1" />
+          <End Role="Making" Type="Self.Making" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partner_Application">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Making">
+              <PropertyRef Name="Заявка" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Making_product_Making1">
+          <End Role="Making" Type="Self.Making" Multiplicity="0..1" />
+          <End Role="Making_product" Type="Self.Making_product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Making">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Making_product">
+              <PropertyRef Name="Производство" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Making_product_Products_1">
+          <End Role="Products_" Type="Self.Products_" Multiplicity="0..1" />
+          <End Role="Making_product" Type="Self.Making_product" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products_">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Making_product">
+              <PropertyRef Name="Продукция" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products__Material_type_1">
+          <End Role="Material_type_" Type="Self.Material_type_" Multiplicity="0..1" />
+          <End Role="Products_" Type="Self.Products_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Material_type_">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Products_">
+              <PropertyRef Name="Тип_материала" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products__Measurement1">
+          <End Role="Measurement" Type="Self.Measurement" Multiplicity="0..1" />
+          <End Role="Products_" Type="Self.Products_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Measurement">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Products_">
+              <PropertyRef Name="Единицы_измерения" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Application_Partners_">
+          <End Role="Partners_" Type="Self.Partners_" Multiplicity="0..1" />
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partners_">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_Application">
+              <PropertyRef Name="Партнер" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Application_Worker">
+          <End Role="Worker" Type="Self.Worker" Multiplicity="0..1" />
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Worker">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_Application">
+              <PropertyRef Name="Сотрудник" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Partner_products_request__Application">
+          <End Role="Partner_Application" Type="Self.Partner_Application" Multiplicity="0..1" />
+          <End Role="Partner_products_request_" Type="Self.Partner_products_request_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partner_Application">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_products_request_">
+              <PropertyRef Name="Заявка" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Partner_products_request__Products_1">
+          <End Role="Products_" Type="Self.Products_" Multiplicity="0..1" />
+          <End Role="Partner_products_request_" Type="Self.Partner_products_request_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Products_">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partner_products_request_">
+              <PropertyRef Name="Продукция" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Partners__Partner_type_1">
+          <End Role="Partner_type_" Type="Self.Partner_type_" Multiplicity="0..1" />
+          <End Role="Partners_" Type="Self.Partners_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Partner_type_">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Partners_">
+              <PropertyRef Name="Тип_партнера" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Products__Product_type_1">
+          <End Role="Product_type_" Type="Self.Product_type_" Multiplicity="0..1" />
+          <End Role="Products_" Type="Self.Products_" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Product_type_">
+              <PropertyRef Name="Код" />
+            </Principal>
+            <Dependent Role="Products_">
+              <PropertyRef Name="Тип_продукции" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="MDK0202_SamatovaEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Application_status" EntityType="Self.Application_status" />
+          <EntitySet Name="Delivery_type" EntityType="Self.Delivery_type" />
+          <EntitySet Name="Making" EntityType="Self.Making" />
+          <EntitySet Name="Making_product" EntityType="Self.Making_product" />
+          <EntitySet Name="Material_type_" EntityType="Self.Material_type_" />
+          <EntitySet Name="Measurement" EntityType="Self.Measurement" />
+          <EntitySet Name="Partner_Application" EntityType="Self.Partner_Application" />
+          <EntitySet Name="Partner_products_request_" EntityType="Self.Partner_products_request_" />
+          <EntitySet Name="Partner_type_" EntityType="Self.Partner_type_" />
+          <EntitySet Name="Partners_" EntityType="Self.Partners_" />
+          <EntitySet Name="Product_type_" EntityType="Self.Product_type_" />
+          <EntitySet Name="Products_" EntityType="Self.Products_" />
+          <EntitySet Name="Worker" EntityType="Self.Worker" />
+          <AssociationSet Name="FK_Application_Application_status" Association="Self.FK_Application_Application_status">
+            <End Role="Application_status" EntitySet="Application_status" />
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Application_Delivery_type" Association="Self.FK_Application_Delivery_type">
+            <End Role="Delivery_type" EntitySet="Delivery_type" />
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Making_Application" Association="Self.FK_Making_Application">
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+            <End Role="Making" EntitySet="Making" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Making_product_Making1" Association="Self.FK_Making_product_Making1">
+            <End Role="Making" EntitySet="Making" />
+            <End Role="Making_product" EntitySet="Making_product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Making_product_Products_1" Association="Self.FK_Making_product_Products_1">
+            <End Role="Products_" EntitySet="Products_" />
+            <End Role="Making_product" EntitySet="Making_product" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products__Material_type_1" Association="Self.FK_Products__Material_type_1">
+            <End Role="Material_type_" EntitySet="Material_type_" />
+            <End Role="Products_" EntitySet="Products_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products__Measurement1" Association="Self.FK_Products__Measurement1">
+            <End Role="Measurement" EntitySet="Measurement" />
+            <End Role="Products_" EntitySet="Products_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Application_Partners_" Association="Self.FK_Application_Partners_">
+            <End Role="Partners_" EntitySet="Partners_" />
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Application_Worker" Association="Self.FK_Application_Worker">
+            <End Role="Worker" EntitySet="Worker" />
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Partner_products_request__Application" Association="Self.FK_Partner_products_request__Application">
+            <End Role="Partner_Application" EntitySet="Partner_Application" />
+            <End Role="Partner_products_request_" EntitySet="Partner_products_request_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Partner_products_request__Products_1" Association="Self.FK_Partner_products_request__Products_1">
+            <End Role="Products_" EntitySet="Products_" />
+            <End Role="Partner_products_request_" EntitySet="Partner_products_request_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Partners__Partner_type_1" Association="Self.FK_Partners__Partner_type_1">
+            <End Role="Partner_type_" EntitySet="Partner_type_" />
+            <End Role="Partners_" EntitySet="Partners_" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Products__Product_type_1" Association="Self.FK_Products__Product_type_1">
+            <End Role="Product_type_" EntitySet="Product_type_" />
+            <End Role="Products_" EntitySet="Products_" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище MDK0202_SamatovaModelContainer" CdmEntityContainer="MDK0202_SamatovaEntities">
+          <EntitySetMapping Name="Application_status">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Application_status">
+              <MappingFragment StoreEntitySet="Application_status">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Наименование" ColumnName="Наименование" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Delivery_type">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Delivery_type">
+              <MappingFragment StoreEntitySet="Delivery_type">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Наименование" ColumnName="Наименование" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Making">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Making">
+              <MappingFragment StoreEntitySet="Making">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Заявка" ColumnName="Заявка" />
+                <ScalarProperty Name="Дата_производства" ColumnName="Дата_производства" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Making_product">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Making_product">
+              <MappingFragment StoreEntitySet="Making_product">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Продукция" ColumnName="Продукция" />
+                <ScalarProperty Name="Количество" ColumnName="Количество" />
+                <ScalarProperty Name="Производство" ColumnName="Производство" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Material_type_">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Material_type_">
+              <MappingFragment StoreEntitySet="Material_type$">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Тип_материала" ColumnName="Тип материала" />
+                <ScalarProperty Name="Процент_брака_материала_" ColumnName="Процент брака материала " />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Measurement">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Measurement">
+              <MappingFragment StoreEntitySet="Measurement">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Наименование" ColumnName="Наименование" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Partner_Application">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Partner_Application">
+              <MappingFragment StoreEntitySet="Partner_Application">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Партнер" ColumnName="Партнер" />
+                <ScalarProperty Name="Стоимость" ColumnName="Стоимость" />
+                <ScalarProperty Name="Сотрудник" ColumnName="Сотрудник" />
+                <ScalarProperty Name="Статус" ColumnName="Статус" />
+                <ScalarProperty Name="Тип_доставки" ColumnName="Тип доставки" />
+                <ScalarProperty Name="Дата_оформления" ColumnName="Дата оформления" />
+                <ScalarProperty Name="Срок_изготовления" ColumnName="Срок изготовления" />
+                <ScalarProperty Name="Скидка" ColumnName="Скидка" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Partner_products_request_">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Partner_products_request_">
+              <MappingFragment StoreEntitySet="Partner_products_request$">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Заявка" ColumnName="Заявка" />
+                <ScalarProperty Name="Продукция" ColumnName="Продукция" />
+                <ScalarProperty Name="Количество_продукции" ColumnName="Количество продукции" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Partner_type_">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Partner_type_">
+              <MappingFragment StoreEntitySet="Partner_type$">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Наименование" ColumnName="Наименование" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Partners_">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Partners_">
+              <MappingFragment StoreEntitySet="Partners$">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Тип_партнера" ColumnName="Тип партнера" />
+                <ScalarProperty Name="Наименование_партнера" ColumnName="Наименование партнера" />
+                <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+                <ScalarProperty Name="Имя" ColumnName="Имя" />
+                <ScalarProperty Name="Отчество" ColumnName="Отчество" />
+                <ScalarProperty Name="Электронная_почта_партнера" ColumnName="Электронная почта партнера" />
+                <ScalarProperty Name="Телефон_партнера" ColumnName="Телефон партнера" />
+                <ScalarProperty Name="Юридический_адрес_партнера" ColumnName="Юридический адрес партнера" />
+                <ScalarProperty Name="ИНН" ColumnName="ИНН" />
+                <ScalarProperty Name="Рейтинг" ColumnName="Рейтинг" />
+                <ScalarProperty Name="Логин" ColumnName="Логин" />
+                <ScalarProperty Name="Пароль" ColumnName="Пароль" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Product_type_">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Product_type_">
+              <MappingFragment StoreEntitySet="Product_type$">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Тип_продукции" ColumnName="Тип продукции" />
+                <ScalarProperty Name="Коэффициент_типа_продукции" ColumnName="Коэффициент типа продукции" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Products_">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Products_">
+              <MappingFragment StoreEntitySet="Products$">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Тип_продукции" ColumnName="Тип продукции" />
+                <ScalarProperty Name="Тип_материала" ColumnName="Тип материала" />
+                <ScalarProperty Name="Наименование_продукции" ColumnName="Наименование продукции" />
+                <ScalarProperty Name="Артикул" ColumnName="Артикул" />
+                <ScalarProperty Name="Минимальная_стоимость_для_партнера" ColumnName="Минимальная стоимость для партнера" />
+                <ScalarProperty Name="Количество_на_складе" ColumnName="Количество на складе" />
+                <ScalarProperty Name="Единицы_измерения" ColumnName="Единицы измерения" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Worker">
+            <EntityTypeMapping TypeName="MDK0202_SamatovaModel.Worker">
+              <MappingFragment StoreEntitySet="Worker">
+                <ScalarProperty Name="Код" ColumnName="Код" />
+                <ScalarProperty Name="Фамилия" ColumnName="Фамилия" />
+                <ScalarProperty Name="Имя" ColumnName="Имя" />
+                <ScalarProperty Name="Отчество" ColumnName="Отчество" />
+                <ScalarProperty Name="Логин" ColumnName="Логин" />
+                <ScalarProperty Name="Пароль" ColumnName="Пароль" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

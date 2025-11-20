@@ -1,0 +1,28 @@
+﻿<Window x:Class="Samatova_MDK0202.CountMaterialWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Samatova_MDK0202"
+        mc:Ignorable="d"
+        Title="" Height="326" Width="552" ResizeMode="NoResize">
+    <Grid>
+        <Grid>
+            <Label Content="Количество продукции на складе" HorizontalAlignment="Left" Margin="10,99,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+            <TextBox x:Name="quantityTB" HorizontalAlignment="Left" Margin="209,103,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="280" Background="#FFBBDCFA" FontFamily="Bahnschrift Light SemiCondensed"/>
+            <Label x:Name="neededQuantity" Content="Необходимое количество продукции" HorizontalAlignment="Left" Margin="10,133,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+            <TextBox x:Name="neededQuantityTB" HorizontalAlignment="Left" Margin="209,137,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="280" Background="#FFBBDCFA" FontFamily="Bahnschrift Light SemiCondensed"/>
+            <ComboBox x:Name="productTypeCB" HorizontalAlignment="Left" Margin="209,29,0,0" VerticalAlignment="Top" Width="280"/>
+            <ComboBox x:Name="materialTypeCB" HorizontalAlignment="Left" Margin="209,66,0,0" VerticalAlignment="Top" Width="280"/>
+            <Label Content="Материал" HorizontalAlignment="Left" Margin="10,66,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+            <Label Content="Продукция" HorizontalAlignment="Left" Margin="10,29,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+            <Label x:Name="neededQuantityTB_Копировать" Content="Параметр 1" HorizontalAlignment="Left" Margin="10,167,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+            <TextBox x:Name="param1TB" HorizontalAlignment="Left" Margin="209,171,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="280" Background="#FFBBDCFA" FontFamily="Bahnschrift Light SemiCondensed"/>
+            <Label x:Name="neededQuantityTB_Копировать1" Content="Параметр 2" HorizontalAlignment="Left" Margin="10,197,0,0" VerticalAlignment="Top" FontFamily="Bahnschrift Light SemiCondensed"/>
+            <TextBox x:Name="param2TB" HorizontalAlignment="Left" Margin="209,201,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="280" Background="#FFBBDCFA" FontFamily="Bahnschrift Light SemiCondensed"/>
+
+        </Grid>
+        <Button x:Name="countB" Content="Выполнить расчет" HorizontalAlignment="Left" Margin="138,247,0,0" VerticalAlignment="Top" Width="104" Background="#FF0C4882" Foreground="White" FontFamily="Bahnschrift Light SemiCondensed" Click="countB_Click"/>
+        <Button x:Name="returnB" Content="Назад" HorizontalAlignment="Left" Margin="276,247,0,0" VerticalAlignment="Top" Width="78" Background="#FF0C4882" Foreground="White" FontFamily="Bahnschrift Light SemiCondensed" Click="returnB_Click"/>
+    </Grid>
+</Window>
