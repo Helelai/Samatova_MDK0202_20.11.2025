@@ -127,5 +127,16 @@ namespace Samatova_MDK0202
             countMaterialWindow.Show();
             this.Close();
         }
+
+        private void productListB_Click(object sender, RoutedEventArgs e)
+        {
+            string result = "Список продукции:";
+
+            foreach (Products_ product in db.Products_)
+            {
+                result += $"\n {product.ToString()}";
+            }
+            MessageBox.Show(result);
+        }
     }
 }

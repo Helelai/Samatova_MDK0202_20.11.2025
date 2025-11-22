@@ -33,6 +33,7 @@
                     </ListView>
                     <Button x:Name="makeApplicationB" Content="Сформировать заявку" HorizontalAlignment="Left" Margin="13,312,0,0" VerticalAlignment="Top" Width="144" Background="#FF0C4882" Click="makeApplicationB_Click" Foreground="White" FontFamily="Bahnschrift Light SemiCondensed"/>
                     <Button x:Name="countMaterialB" Content="Расчет материала" HorizontalAlignment="Left" Margin="162,312,0,0" VerticalAlignment="Top" Width="131" Background="#FF0C4882" Foreground="White" FontFamily="Bahnschrift Light SemiCondensed" Click="countMaterialB_Click"/>
+                    <Button x:Name="productListB" Content="Список продукции" HorizontalAlignment="Left" Margin="298,312,0,0" VerticalAlignment="Top" Width="131" Background="#FF0C4882" Foreground="White" FontFamily="Bahnschrift Light SemiCondensed" Click="productListB_Click"/>
                 </Grid>
             </TabItem>
             <TabItem Header="Партнеры" Background="#FF0C4882" FontFamily="Bahnschrift Light SemiCondensed">
