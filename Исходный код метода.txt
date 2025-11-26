@@ -1,0 +1,51 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace Samatova_MDK0202
+{
+    public class CountMaterial
+    {
+        MDK0202_SamatovaEntities db = new MDK0202_SamatovaEntities();
+        public int Count(int productTypeId, int materialTypeId, int neededQuantity, int havedQuantity, double param1, double param2)
+        {
+            // Валидация входных данных
+            if (neededQuantity < 0 || havedQuantity < 0 || param1 <= 0 || param2 <= 0)
+                return -1;
+
+            try
+            {
+                var materialType = db.Material_type_.FirstOrDefault(mt => mt.Код == materialTypeId);
+                var productType = db.Product_type_.FirstOrDefault(pt => pt.Код == productTypeId);
+
+                // Проверка существования типов
+                if (materialType == null || productType == null)
+                    return -1;
+
+                double koefProduct = productType.Коэффициент_типа_продукции ?? 0;
+                double defectRate = materialType.Процент_брака_материала_ ?? 0;
+
+                // Материал на одну единицу
+                double cleanMaterialPerUnit = param1 * param2 * koefProduct;
+
+                // С учётом брака
+                double grossMaterialPerUnit = cleanMaterialPerUnit / (1 - defectRate);
+
+                // Нужно произвести
+                int toProduce = Math.Max(0, neededQuantity - havedQuantity);
+
+                // Общий требуемый материал (с браком)
+                double totalGrossMaterial = toProduce * grossMaterialPerUnit;
+
+                // Округление
+                return (int)Math.Ceiling(totalGrossMaterial);
+            }
+            catch
+            {
+                return -1;
+            }
+        }
+    }
+}
